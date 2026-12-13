@@ -75,7 +75,9 @@
   function armHide(){clearTimeout(hideTimer);if(ui==='channels')return;if(playing&&!busy&&!dialogOpen()&&$('play-status').hidden)hideTimer=setTimeout(hideUI,8000);}
   // AVPlay draws the picture on a hardware plane: shrink it into the preview window while the list is open.
   var PREVIEW_RECT=[680,56,1184,666];
-  function applyRect(){var r=document.body.classList.contains('list-open')?PREVIEW_RECT:[0,0,1920,1080];try{av.setDisplayRect(r[0],r[1],r[2],r[3]);}catch(e){}}
+  // Tizen 6.5 (2022 TVs, measured on a QE65QN95B) doubles the x/y of AVPlay.setDisplayRect but not width/height: halve the position there.
+  var RECT_POS_DIV=(function(){try{return /^6\./.test(tizen.systeminfo.getCapability('http://tizen.org/feature/platform.version'))?2:1;}catch(e){return 1;}})();
+  function applyRect(){var r=document.body.classList.contains('list-open')?PREVIEW_RECT:[0,0,1920,1080];try{av.setDisplayRect(Math.round(r[0]/RECT_POS_DIV),Math.round(r[1]/RECT_POS_DIV),r[2],r[3]);}catch(e){}}
   function setListOpen(open){document.body.classList.toggle('list-open',open);if(!av||!playing||busy)return;applyRect();}
   function hideUI(){clearTimeout(hideTimer);if(!playing||dialogOpen())return;ui='video';$('home').hidden=true;setListOpen(false);$('banner').hidden=true;document.body.classList.remove('banner-open');$('video-hit').focus();}
   function showChannels(keepFilter){clearTimeout(hideTimer);ui='channels';$('banner').hidden=true;document.body.classList.remove('banner-open');$('home').hidden=false;setListOpen(true);updatePreview();
