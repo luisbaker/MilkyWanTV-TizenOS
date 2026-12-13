@@ -14,21 +14,21 @@ input:focus{outline:0;border-color:var(--menthe)}
 h1,h2,h3,p{margin:0}
 [hidden]{display:none!important}
 #app{position:absolute;width:1920px;height:1080px;left:50%;top:50%;transform:translate(-50%,-50%);transform-origin:center}
-#av-player{position:absolute;inset:0;width:100vw;height:100vh;visibility:hidden}
+#av-player{position:absolute;top:0;right:0;bottom:0;left:0;width:100vw;height:100vh;visibility:hidden}
 body.playing #av-player{visibility:visible}
-#web-video{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+#web-video{display:none;position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;object-fit:contain;background:#000}
 .web-mode.playing #web-video{display:block}
 .web-mode #av-player{display:none!important}
 .web-mode.playing.list-open #web-video{left:680px;top:56px;width:1184px;height:666px;border-radius:28px}
 
 /* Fond : dégradé de la charte. Liste ouverte pendant la lecture : une fenêtre est découpée pour l'image. */
-#backdrop{position:absolute;inset:0;z-index:0;background:radial-gradient(1200px 820px at 0% 0%,#5B3AA8 0%,rgba(91,58,168,0) 70%),radial-gradient(900px 700px at 100% 100%,#123a5c 0%,rgba(18,58,92,0) 70%),linear-gradient(160deg,#1A1060 0%,var(--nuit) 45%,#03042A 100%)}
+#backdrop{position:absolute;top:0;right:0;bottom:0;left:0;z-index:0;background:radial-gradient(1200px 820px at 0% 0%,#5B3AA8 0%,rgba(91,58,168,0) 70%),radial-gradient(900px 700px at 100% 100%,#123a5c 0%,rgba(18,58,92,0) 70%),linear-gradient(160deg,#1A1060 0%,var(--nuit) 45%,#03042A 100%)}
 body.playing #backdrop{visibility:hidden}
 body.playing.list-open #backdrop{visibility:visible;-webkit-mask-image:url(mask-hole.svg);-webkit-mask-size:100% 100%;mask-image:url(mask-hole.svg);mask-size:100% 100%}
-#video-hit{position:absolute;inset:0;width:100%;height:100%;padding:0;border-radius:0;background:transparent;z-index:1}
+#video-hit{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;padding:0;border-radius:0;background:transparent;z-index:1}
 
 /* ---------- Liste des chaînes + aperçu ---------- */
-#home{position:absolute;inset:0;z-index:2;pointer-events:none;transition:opacity .2s ease-out,transform .2s ease-out;will-change:transform,opacity}
+#home{position:absolute;top:0;right:0;bottom:0;left:0;z-index:2;pointer-events:none;transition:opacity .2s ease-out,transform .2s ease-out;will-change:transform,opacity}
 #home[hidden]{display:block!important;visibility:hidden;opacity:0;transform:translateX(-16px)}
 .sidebar{pointer-events:auto;position:absolute;left:36px;top:40px;bottom:22px;width:610px;display:flex;flex-direction:column}
 #channels{flex:1;min-height:0;overflow-y:auto;padding:4px 8px 4px 0;scrollbar-width:none}
@@ -111,7 +111,7 @@ body:not(.playing) #preview-idle{display:block}
 body.banner-open #subtitle-text{bottom:560px}
 
 /* ---------- Fenêtres (options, paramètres, quitter) ---------- */
-#modal,#exit-modal,#options-modal{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:rgba(0,0,20,.55)}
+#modal,#exit-modal,#options-modal{position:fixed;top:0;right:0;bottom:0;left:0;z-index:20;display:flex;align-items:center;justify-content:center;background:rgba(0,0,20,.55)}
 .dialog{width:1060px;max-height:88vh;overflow-y:auto;padding:44px 48px;border-radius:34px;background:linear-gradient(160deg,#20185E,#0A0B3A);border:1px solid rgba(255,255,255,.12)}
 .dialog h2{font-size:40px;font-weight:700;margin-bottom:8px}
 .dialog p{font-size:24px;line-height:1.4;color:var(--gris)}
